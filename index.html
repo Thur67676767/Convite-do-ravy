@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aniversário do Ravi</title>
+<title>Convite do Ravi</title>
 
 <style>
 *{
@@ -13,144 +13,125 @@
 }
 
 body{
-    background:#0b5fa5;
+    background:#2196f3;
     display:flex;
     justify-content:center;
     align-items:center;
     min-height:100vh;
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
 }
 
-.container{
+.convite{
     position:relative;
     width:100%;
     max-width:700px;
 }
 
-.container img{
+.convite img{
     width:100%;
     display:block;
 }
 
-/* Botões invisíveis */
-.btn{
+.botao{
     position:absolute;
     background:transparent;
     border:none;
     cursor:pointer;
 }
 
-/* Ajuste das posições */
 #confirmar{
     left:4%;
-    bottom:1%;
+    bottom:0;
     width:28%;
     height:22%;
 }
 
 #mapa{
     left:36%;
-    bottom:1%;
+    bottom:0;
     width:28%;
     height:22%;
 }
 
 #presente{
     right:4%;
-    bottom:1%;
+    bottom:0;
     width:28%;
     height:22%;
 }
 
-/* Janela dos presentes */
-.popup{
+#popup{
     display:none;
     position:fixed;
-    inset:0;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
     background:rgba(0,0,0,.6);
     justify-content:center;
     align-items:center;
 }
 
 .caixa{
-    background:white;
-    padding:25px;
+    background:#fff;
+    padding:20px;
     border-radius:15px;
     width:300px;
     text-align:center;
-}
-
-.caixa h2{
-    margin-bottom:15px;
-}
-
-.caixa ul{
-    list-style:none;
-    font-size:20px;
-}
-
-.caixa li{
-    padding:8px;
 }
 
 .caixa button{
     margin-top:20px;
     padding:10px 20px;
     border:none;
-    background:#0b5fa5;
-    color:white;
     border-radius:8px;
+    background:#1976d2;
+    color:#fff;
     cursor:pointer;
 }
 </style>
-
 </head>
+
 <body>
 
-<div class="container">
+<div class="convite">
 
-<img src="convite.png" alt="Convite">
+<img id="convite" alt="Convite">
 
-<button class="btn" id="confirmar"></button>
-
-<button class="btn" id="mapa"></button>
-
-<button class="btn" id="presente"></button>
+<button class="botao" id="confirmar"></button>
+<button class="botao" id="mapa"></button>
+<button class="botao" id="presente"></button>
 
 </div>
 
-<div class="popup" id="popup">
-    <div class="caixa">
-        <h2>Sugestão de Presente 🎁</h2>
-
-        <ul>
-            <li>🧸 Brinquedos</li>
-            <li>👕 Roupas</li>
-            <li>👟 Sapatos</li>
-        </ul>
-
-        <button onclick="fechar()">Fechar</button>
-    </div>
+<div id="popup">
+<div class="caixa">
+<h2>🎁 Sugestão de Presente</h2>
+<p>🧸 Brinquedos<br>👕 Roupas<br>👟 Sapatos</p>
+<button onclick="fechar()">Fechar</button>
+</div>
 </div>
 
 <script>
+// Carrega a imagem usando o caminho absoluto
+document.getElementById("convite").src =
+window.location.origin + "/Convite-do-ravy/Convite.png";
 
-document.getElementById("confirmar").onclick=function(){
-    window.open("https://wa.me/5511973893943","_blank");
-}
+document.getElementById("confirmar").onclick=()=>{
+window.open("https://wa.me/5511973893943","_blank");
+};
 
-document.getElementById("mapa").onclick=function(){
-    window.open("https://maps.app.goo.gl/BC6TuPj7xanHPr1p8","_blank");
-}
+document.getElementById("mapa").onclick=()=>{
+window.open("https://maps.app.goo.gl/BC6TuPj7xanHPr1p8","_blank");
+};
 
-document.getElementById("presente").onclick=function(){
-    document.getElementById("popup").style.display="flex";
-}
+document.getElementById("presente").onclick=()=>{
+document.getElementById("popup").style.display="flex";
+};
 
 function fechar(){
-    document.getElementById("popup").style.display="none";
+document.getElementById("popup").style.display="none";
 }
-
 </script>
 
 </body>
